@@ -1,6 +1,4 @@
-import dash_core_components as dcc
-import dash_html_components as html
-from dash.dependencies import Input, Output
+from dash import dcc, html, Input, Output
 from texts import (
     URL_KOFI,
     URL_REPO,
@@ -90,6 +88,6 @@ def display_page(pathname):
 # Run server
 # ....................
 if __name__ == "__main__":
-    app.run_server(
+    app.run(
         debug=DEBUG_MODE, dev_tools_ui=DEBUG_MODE, dev_tools_props_check=DEBUG_MODE
     )

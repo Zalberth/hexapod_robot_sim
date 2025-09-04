@@ -1,7 +1,7 @@
 import json
-import dash_core_components as dcc
-from dash.dependencies import Output, Input, State
-import dash_html_components as html
+from dash import dcc
+from dash import Output, Input, State
+from dash import html
 from app import app
 from settings import (
     UI_SIDEBAR_WIDTH,

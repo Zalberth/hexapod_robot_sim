@@ -1,5 +1,5 @@
 import json
-from dash.dependencies import Output
+from dash import Output
 from app import app
 from settings import WHICH_POSE_CONTROL_UI
 from hexapod.models import VirtualHexapod

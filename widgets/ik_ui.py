@@ -1,7 +1,7 @@
 # Widgets used to set the inverse kinematics parameters
-import dash_core_components as dcc
-import dash_html_components as html
-from dash.dependencies import Input
+from dash import dcc
+from dash import html
+from dash import Input
 import dash_daq
 from texts import IK_WIDGETS_HEADER
 from style_settings import (

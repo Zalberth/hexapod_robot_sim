@@ -35,11 +35,11 @@ You might be interested in checking out my [rewrite in Javascript](http://github
 | 🎉 | Uniform Movements |  If all of the legs behaved the same way, how will the hexapod robot as a whole behave? |
 | 🎉 | Customizability | Set the dimensions and shape of the robot's body and legs. (6 parameters) |
 | 🎉 | Usability | Control the camera view, pan, tilt, zoom, whatever. |
-| 🎉 | Simplicity | Minimal dependencies. Depends solely on Numpy for calculations. Uses only Plotly Dash for plotting, Dash can be safely replaced if a better 3d plotting library is available. |
-| ❗ | Stability Check (WIP) | If we pose the robot in a particular way, will it fall over? |
-| ❗ | Fast | Okay, it's not as fast as I wanted, but when run locally, it's okay |
-| ❗ | Bug-free | Fine, right now there's still room for improvement |
-| ❗ | Well-tested | Yeah, I need to compile test cases first |
+| 🎉 | Modern Architecture | Multi-page application with widget-based UI, comprehensive settings, and multiple solver implementations |
+| 🎉 | Stability Check | If we pose the robot in a particular way, will it fall over? (Two implementations available) |
+| 🎉 | Well-tested | Comprehensive test suite covering kinematics, inverse kinematics, and movement patterns |
+| ❗ | Fast | Performance optimized but can be slow with complex poses |
+| ❗ | Bug-free | Continuously improving, contributions welcome |
 
 ## Preview
 
@@ -49,10 +49,12 @@ You might be interested in checking out my [rewrite in Javascript](http://github
 
 ## Requirements
 
-- [x] Python 3.8.1
-- [x] Plotly Dash 1.18.1
-- [x] Plotly Dash Daq 0.5.0
-- [x] Numpy 1.19.5
+- [x] Python 3.10+
+- [x] Plotly Dash 3.2.0
+- [x] Plotly Dash Daq 0.6.0
+- [x] Numpy 2.2.6
+- [x] Plotly 6.3.0
+- [x] Flask 3.1.2
 - [x] See also [./requirements.txt](./requirements.txt)
 
 ## Run
@@ -62,8 +64,73 @@ $ python index.py
 Running on http://127.0.0.1:8050/
 ```
 
+## Development
+
+### Testing
+```bash
+$ python -m pytest
+```
+Run comprehensive tests including inverse kinematics, forward kinematics, and movement patterns.
+
+### Code Quality
+```bash
+$ ./checker
+```
+Runs the complete code quality check pipeline including:
+- Black code formatting
+- Python compilation check
+- Flake8 linting
+- Pylint static analysis
+
+### Individual Quality Commands
+```bash
+$ black .                              # Format code
+$ python -m py_compile ./*/*.py ./*.py ./*/*/*.py  # Syntax check
+$ flake8 ./*/*.py ./*.py ./*/*/*.py   # Linting
+$ pylint ./*.py */*.py */*/*.py --reports=y --ignore=page_kinematics.py,ik_solver.py --disable=broad-except,too-few-public-methods,attribute-defined-outside-init,too-many-locals,too-many-instance-attributes,too-many-arguments,bad-continuation,missing-class-docstring,missing-module-docstring,missing-function-docstring,invalid-name,duplicate-code
+```
+
+### Configuration
 - Modify default settings with [./settings.py](./settings.py)
 - Dark Mode is the default - modify page styles with [./style_settings.py](./style_settings.py)
+
+## Architecture
+
+### Core Components
+
+**hexapod/models.py** - Main robot model classes:
+- `VirtualHexapod` - Main robot class with 6 legs
+- `Hexagon` - Body geometry representation
+- `Linkage` - Individual leg mechanism
+
+**hexapod/ik_solver/** - Multiple inverse kinematics implementations:
+- `ik_solver.py` - Primary IK solver algorithms
+- `ik_solver2.py` - Alternative IK implementation for robustness
+- `helpers.py` - Utility functions for IK calculations
+
+**hexapod/ground_contact_solver/** - Ground contact and stability analysis:
+- `ground_contact_solver.py` - Primary solver
+- `ground_contact_solver2.py` - Alternative implementation
+
+**hexapod/plotter.py** - 3D visualization using Plotly
+
+### Application Structure
+
+**index.py** - Main application entry point with URL routing and page navigation
+
+**pages/** - Multi-page application structure:
+- `page_kinematics.py` - Forward kinematics interface
+- `page_inverse.py` - Inverse kinematics interface
+- `page_patterns.py` - Leg movement patterns
+- `page_landing.py` - Home page
+
+**widgets/** - Reusable UI components for robot control
+
+### Configuration
+
+**settings.py** - Comprehensive configuration for joint limits, UI dimensions, and debug flags
+
+**hexapod/const.py** - Base robot configuration and default values
 
 ## Screenshots
 

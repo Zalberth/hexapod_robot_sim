@@ -1,5 +1,5 @@
 import json
-from dash.dependencies import Output
+from dash import Output
 from app import app
 from hexapod.models import VirtualHexapod
 from hexapod.const import BASE_PLOTTER

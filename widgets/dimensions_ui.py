@@ -1,7 +1,7 @@
 # Widgets used to set the dimensions of the hexapod
-import dash_core_components as dcc
-import dash_html_components as html
-from dash.dependencies import Input
+from dash import dcc
+from dash import html
+from dash import Input
 from texts import DIMENSIONS_WIDGETS_HEADER
 from settings import INPUT_DIMENSIONS_RESOLUTION
 from style_settings import NUMBER_INPUT_STYLE
